@@ -1,0 +1,155 @@
+{
+  "protocol": "ONE_SHOT_SEALED_TEST_ZERO_TUNING",
+  "dataset_span": "2014-2026 (62,775 total matches; 490,268 starting player records)",
+  "training_pool": {
+    "seasons": "2015-16 to 2024-25",
+    "matches": 18011,
+    "hyperparameter_selection": "Strictly inside 2015-23 via Inner_Val (2021-23, 3,652 matches)"
+  },
+  "sealed_test": {
+    "seasons": "2025-26 to 2026-27",
+    "matches": 2457,
+    "leagues": ["EPL", "LaLiga", "SerieA", "Bundesliga", "L1"],
+    "benchmark_ceiling": {
+      "label": "Sharp Closing Market Implied Probabilities (Pinnacle 25-26 / Betfair Exchange 26-27)",
+      "logloss_1x2": 0.97486,
+      "brier_1x2": 0.58001,
+      "logloss_ou25": 0.66602,
+      "brier_ou25": 0.2369,
+      "pick_accuracy_1x2_pct": 53.44,
+      "pick_accuracy_ou25_pct": 59.26
+    },
+    "weight_class_1_pre_lineup_t48h": [
+      {
+        "stage": "1_baseline_hand_heuristics",
+        "label": "Baseline Dixon-Coles + Hand-Crafted Heuristics",
+        "goal_nll": 2.9917,
+        "logloss_1x2": 1.01394,
+        "logloss_ou25": 0.69353,
+        "pick_accuracy_1x2_pct": 50.31,
+        "pick_accuracy_ou25_pct": 55.92,
+        "gap_closed_1x2_pct": 0.0,
+        "gap_closed_ou25_pct": 0.0
+      },
+      {
+        "stage": "2_upgraded_base_old_heuristics",
+        "label": "Upgraded Base + Old Hand-Crafted Heuristics",
+        "goal_nll": 2.95887,
+        "logloss_1x2": 1.00262,
+        "logloss_ou25": 0.68132,
+        "pick_accuracy_1x2_pct": 52.34,
+        "pick_accuracy_ou25_pct": 55.92,
+        "gap_closed_1x2_pct": 29.0,
+        "gap_closed_ou25_pct": 44.4
+      },
+      {
+        "stage": "3_upgraded_base_zero_heuristics",
+        "label": "Upgraded Base (All Hand-Crafted Heuristics Removed)",
+        "goal_nll": 2.94987,
+        "logloss_1x2": 0.99838,
+        "logloss_ou25": 0.67961,
+        "gap_closed_1x2_pct": 39.8,
+        "gap_closed_ou25_pct": 50.6
+      },
+      {
+        "stage": "4_learned_3rules_glm",
+        "label": "Learned 3-Rule Dixon-Coles GLM",
+        "goal_nll": 2.94073,
+        "logloss_1x2": 0.99042,
+        "logloss_ou25": 0.67788,
+        "gap_closed_1x2_pct": 60.2,
+        "gap_closed_ou25_pct": 56.9
+      },
+      {
+        "stage": "5_plus_daily_clubelo",
+        "label": "+ Exact Daily Pre-Match ClubElo Ratings",
+        "goal_nll": 2.93863,
+        "logloss_1x2": 0.98942,
+        "logloss_ou25": 0.67719,
+        "gap_closed_1x2_pct": 62.7,
+        "gap_closed_ou25_pct": 59.4
+      },
+      {
+        "stage": "6_pre_lineup_compact_glm",
+        "label": "Pre-Lineup Compact GLM (15 Past-Stats Features)",
+        "goal_nll": 2.93475,
+        "logloss_1x2": 0.98771,
+        "logloss_ou25": 0.67573,
+        "pick_accuracy_1x2_pct": 52.3,
+        "pick_accuracy_ou25_pct": 57.55,
+        "gap_closed_1x2_pct": 67.1,
+        "gap_closed_ou25_pct": 64.7
+      },
+      {
+        "stage": "7_pre_lineup_a100_nn",
+        "label": "Pre-Lineup Symmetric Residual NN (74 Features, 7 Seeds x 2 Archs)",
+        "goal_nll": 2.935,
+        "logloss_1x2": 0.98739,
+        "logloss_ou25": 0.67495,
+        "pick_accuracy_1x2_pct": 52.06,
+        "pick_accuracy_ou25_pct": 57.51,
+        "gap_closed_1x2_pct": 67.9,
+        "gap_closed_ou25_pct": 67.5
+      },
+      {
+        "stage": "8_pre_lineup_hybrid_champion",
+        "label": "Pre-Lineup Hybrid Champion (50% GLM + 50% Residual NN)",
+        "goal_nll": 2.93356,
+        "logloss_1x2": 0.98709,
+        "logloss_ou25": 0.67488,
+        "pick_accuracy_1x2_pct": 52.3,
+        "pick_accuracy_ou25_pct": 57.92,
+        "goal_bias_per_match": 0.004,
+        "gap_closed_1x2_pct": 68.7,
+        "gap_closed_ou25_pct": 67.8
+      }
+    ],
+    "weight_class_2_kickoff_hour_t1h": [
+      {
+        "stage": "9_kickoff_compact_glm",
+        "label": "Kickoff-Hour Compact GLM (25 Features incl. Starting-11)",
+        "goal_nll": 2.9329,
+        "logloss_1x2": 0.98607,
+        "logloss_ou25": 0.67338,
+        "gap_closed_1x2_pct": 71.3,
+        "gap_closed_ou25_pct": 73.2
+      },
+      {
+        "stage": "10_kickoff_a100_nn",
+        "label": "Kickoff-Hour Symmetric Residual NN (incl. Starting-11, 7 Seeds x 2 Archs)",
+        "goal_nll": 2.93476,
+        "logloss_1x2": 0.98618,
+        "logloss_ou25": 0.67313,
+        "gap_closed_1x2_pct": 71.0,
+        "gap_closed_ou25_pct": 74.2
+      },
+      {
+        "stage": "11_kickoff_hybrid_champion",
+        "label": "Kickoff-Hour Hybrid Champion (50% GLM + 50% Residual NN)",
+        "goal_nll": 2.93256,
+        "logloss_1x2": 0.98566,
+        "logloss_ou25": 0.67283,
+        "goal_bias_per_match": -0.014,
+        "gap_closed_1x2_pct": 72.4,
+        "gap_closed_ou25_pct": 75.2
+      }
+    ],
+    "by_league": {
+      "EPL": {"matches": 530, "pre_lineup_gap_1x2": 64.5, "pre_lineup_gap_ou25": 83.7, "kickoff_gap_1x2": 76.6, "kickoff_gap_ou25": 92.7},
+      "SerieA": {"matches": 530, "pre_lineup_gap_1x2": 73.4, "pre_lineup_gap_ou25": 78.5, "kickoff_gap_1x2": 67.3, "kickoff_gap_ou25": 100.7},
+      "L1": {"matches": 432, "pre_lineup_gap_1x2": 76.4, "pre_lineup_gap_ou25": 67.6, "kickoff_gap_1x2": 71.0, "kickoff_gap_ou25": 72.5},
+      "Bundesliga": {"matches": 423, "pre_lineup_gap_1x2": 63.7, "pre_lineup_gap_ou25": 63.9, "kickoff_gap_1x2": 75.4, "kickoff_gap_ou25": 58.1},
+      "LaLiga": {"matches": 542, "pre_lineup_gap_1x2": 64.0, "pre_lineup_gap_ou25": 36.1, "kickoff_gap_1x2": 73.1, "kickoff_gap_ou25": 45.2}
+    }
+  },
+  "empirical_lineup_and_control_effects_train_14507": [
+    {"factor": "Backup Goalkeeper Starts (Opponent)", "effect_pct": 4.36, "z_score": 2.25},
+    {"factor": "Missing Regular Defenders (per starter, Opponent)", "effect_pct": 1.94, "z_score": 2.84},
+    {"factor": "Starting-11 Attack Firepower (Own)", "effect_pct": 11.36, "z_score": 2.53},
+    {"factor": "Missing Star Attacking Share (Own)", "effect_pct": -7.56, "z_score": -1.72},
+    {"factor": "Experienced Opponent Starting XI", "effect_pct": -6.77, "z_score": -2.25},
+    {"factor": "Late-Season Openness (progress >= 72%)", "effect_pct": 5.65, "z_score": 3.66},
+    {"factor": "Ball Possession (+10% rolling share)", "effect_pct": 5.46, "z_score": 2.83},
+    {"factor": "Blocked-Shot Pressure (rolling)", "effect_pct": 4.44, "z_score": 2.54}
+  ]
+}

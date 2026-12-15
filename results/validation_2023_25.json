@@ -1,0 +1,22 @@
+{
+  "protocol": "EXTERNAL_VALIDATION_2023_25",
+  "train_seasons": "2015-16 to 2022-23 (14,507 matches)",
+  "validation_seasons": "2023-24 to 2024-25 (3,504 matches)",
+  "benchmark_ceiling": {
+    "label": "Pinnacle Closing Market Implied Probabilities",
+    "logloss_1x2": 0.95592,
+    "brier_1x2": 0.56785,
+    "logloss_ou25": 0.66148,
+    "brier_ou25": 0.23453
+  },
+  "models": [
+    {"label": "Baseline Dixon-Coles + Hand Heuristics", "weight_class": "pre_lineup_t48h", "goal_nll": 2.95608, "logloss_1x2": 0.99323, "logloss_ou25": 0.68752, "gap_closed_1x2_pct": 0.0, "gap_closed_ou25_pct": 0.0},
+    {"label": "Upgraded Base + Old Hand Heuristics", "weight_class": "pre_lineup_t48h", "goal_nll": 2.93689, "logloss_1x2": 0.99077, "logloss_ou25": 0.67734, "gap_closed_1x2_pct": 6.6, "gap_closed_ou25_pct": 39.1},
+    {"label": "Pre-Lineup Compact GLM", "weight_class": "pre_lineup_t48h", "goal_nll": 2.91497, "logloss_1x2": 0.97358, "logloss_ou25": 0.67263, "gap_closed_1x2_pct": 52.7, "gap_closed_ou25_pct": 57.2},
+    {"label": "Pre-Lineup Residual NN (A100)", "weight_class": "pre_lineup_t48h", "goal_nll": 2.91342, "logloss_1x2": 0.97092, "logloss_ou25": 0.67423, "gap_closed_1x2_pct": 59.8, "gap_closed_ou25_pct": 51.0},
+    {"label": "Pre-Lineup Hybrid Champion (50/50)", "weight_class": "pre_lineup_t48h", "goal_nll": 2.91285, "logloss_1x2": 0.97184, "logloss_ou25": 0.6729, "gap_closed_1x2_pct": 57.3, "gap_closed_ou25_pct": 56.1},
+    {"label": "Kickoff-Hour Compact GLM (+ Starting-11)", "weight_class": "kickoff_hour_t1h", "goal_nll": 2.90849, "logloss_1x2": 0.9696, "logloss_ou25": 0.6707, "gap_closed_1x2_pct": 63.3, "gap_closed_ou25_pct": 64.6},
+    {"label": "Kickoff-Hour Residual NN (A100 + Starting-11)", "weight_class": "kickoff_hour_t1h", "goal_nll": 2.90826, "logloss_1x2": 0.96729, "logloss_ou25": 0.67291, "gap_closed_1x2_pct": 69.5, "gap_closed_ou25_pct": 56.1},
+    {"label": "Kickoff-Hour Hybrid Champion (50/50)", "weight_class": "kickoff_hour_t1h", "goal_nll": 2.90723, "logloss_1x2": 0.96824, "logloss_ou25": 0.67098, "gap_closed_1x2_pct": 67.0, "gap_closed_ou25_pct": 63.5}
+  ]
+}
