@@ -1,7 +1,8 @@
 """Strict Two-Weight-Classes feature contract with runtime anti-leakage guards.
 
-Prevents look-ahead bias by separating:
-  - Weight Class 1 (Pre-Lineup, T-48h): Strictly prior match scores, daily pre-match
+Checks feature names only. The legacy pre_lineup_t48h label does not verify
+observation times. Feature sets:
+  - Weight Class 1 (Pre-Lineup, daily): Strictly prior match scores, daily pre-match
     ClubElo ratings, rolling past match-control statistics, and public fixture calendars.
     Starting-11 lineup columns and external market-odds columns are forbidden.
   - Weight Class 2 (Kickoff-Hour, T-1h): Adds official Starting-11 squad & lineup
@@ -76,7 +77,7 @@ def assert_no_leakage(feature_names: Iterable[str], weight_class: str) -> None:
         if weight_class == "pre_lineup_t48h":
             if any(tok in low for tok in LINEUP_TOKENS):
                 raise ValueError(
-                    f"Starting-11 lineup leakage detected in Pre-Lineup (T-48h) feature '{name}'"
+                    f"Starting-11 lineup leakage detected in Pre-Lineup (daily) feature '{name}'"
                 )
 
 

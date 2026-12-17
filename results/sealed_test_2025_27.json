@@ -1,5 +1,7 @@
 {
-  "protocol": "ONE_SHOT_SEALED_TEST_ZERO_TUNING",
+  "protocol": "CHRONOLOGICAL_DAILY_HOLDOUT",
+  "timing_note": "Legacy t48h keys identify pre-lineup features. Fixed 48-hour availability was not measured.",
+  "test_dates": ["2025-08-15", "2026-12-14"],
   "dataset_span": "2014-2026 (62,775 total matches; 490,268 starting player records)",
   "training_pool": {
     "seasons": "2015-16 to 2024-25",

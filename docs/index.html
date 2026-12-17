@@ -166,7 +166,7 @@
 
   <section class="hero">
     <div class="badge-row">
-      <span class="pill pill-green">Zero-Leakage Sealed Test (2025–2027)</span>
+      <span class="pill pill-green">Chronological test through December 2026</span>
       <span class="pill pill-sky">Hybrid Dixon-Coles + PyTorch A100 GPU</span>
       <span class="pill pill-amber">Two-Weight-Classes Protocol</span>
     </div>
@@ -177,7 +177,7 @@
     <div class="kpis">
       <div class="kpi">
         <div class="num" style="color:#38bdf8;">68.7% / 67.8%</div>
-        <div class="lbl">Pre-Lineup (T-48h) Gap Closed</div>
+        <div class="lbl">Pre-Lineup (daily) Gap Closed</div>
         <div class="sub">Zero Starting-11 features · 2,457 games</div>
       </div>
       <div class="kpi">
@@ -200,7 +200,7 @@
 
   <nav class="tabs" role="tablist">
     <button class="tab-btn active" onclick="openTab('overview', this)">1. Architecture &amp; Protocol</button>
-    <button class="tab-btn" onclick="openTab('t48', this)">2. Pre-Lineup (T-48h) Results</button>
+    <button class="tab-btn" onclick="openTab('t48', this)">2. Pre-Lineup (daily) Results</button>
     <button class="tab-btn" onclick="openTab('t1', this)">3. Kickoff-Hour (T-1h) &amp; 5 Leagues</button>
     <button class="tab-btn" onclick="openTab('findings', this)">4. Empirical Football Findings</button>
   </nav>
@@ -209,7 +209,7 @@
   <section id="overview" class="panel active">
     <div class="card">
       <h2>Hybrid Physics + Deep Learning Pipeline</h2>
-      <p class="subtitle">Combines an interpretable bivariate Poisson base model with an A100-trained residual neural network under strict anti-leakage contracts.</p>
+      <p class="subtitle">Combines an interpretable bivariate Poisson base model with an A100-trained residual neural network with separate feature sets.</p>
       <div class="steps-grid">
         <div class="step-box">
           <div class="step-num">Stage 1 · Corpus</div>
@@ -219,7 +219,7 @@
         <div class="step-box accent">
           <div class="step-num">Stage 2 · Guardrail</div>
           <div class="step-title">Two Weight Classes</div>
-          <div class="step-desc">Runtime assertions strictly separate Pre-Lineup (<code>T-48h</code>, zero lineup data) from Kickoff-Hour (<code>T-1h</code>) and forbid all market odds features.</div>
+          <div class="step-desc">Column checks distinguish Pre-Lineup (<code>daily</code>, zero lineup data) from Kickoff-Hour (<code>T-1h</code>) and forbid all market odds features.</div>
         </div>
         <div class="step-box accent">
           <div class="step-num">Stage 3 · Hybrid Engine</div>
@@ -228,8 +228,8 @@
         </div>
         <div class="step-box">
           <div class="step-num">Stage 4 · Evaluation</div>
-          <div class="step-title">One-Shot Sealed Vault</div>
-          <div class="step-desc">All hyperparameters frozen strictly on 2015–2023 before scoring once on 2,457 completely unseen 2025–2027 matches.</div>
+          <div class="step-title">Chronological holdout</div>
+          <div class="step-desc">All hyperparameters frozen strictly on 2015–2023 before evaluating 2,457 Aug 2025–Dec 2026 matches.</div>
         </div>
       </div>
     </div>
@@ -245,7 +245,7 @@
           <tr><td><b>Warm-Up</b></td><td>2014–15</td><td class="num-cell">1,826</td><td>Initialize walk-forward Dixon-Coles intensities</td></tr>
           <tr><td><b>Training Pool</b></td><td>2015–16 to 2022–23</td><td class="num-cell">14,507</td><td>Fit models (Inner_Val 2021–23 locks L2, epochs &amp; blend)</td></tr>
           <tr><td><b>External Validation</b></td><td>2023–24 to 2024–25</td><td class="num-cell">3,504</td><td>Out-of-sample verification before unlocking test vault</td></tr>
-          <tr class="hl"><td><b class="good">Sealed Blind Test Vault</b></td><td><b>2025–26 to 2026–27</b></td><td class="num-cell good">2,457</td><td><b>Evaluated ONCE with 100% frozen settings</b></td></tr>
+          <tr class="hl"><td><b class="good">Chronological holdout</b></td><td><b>2025–26 to 2026–27</b></td><td class="num-cell good">2,457</td><td><b>Daily historical evaluation</b></td></tr>
           <tr><td><b>Supporting Context</b></td><td>2014–2026</td><td class="num-cell">40,481</td><td>Feeder 2nd-div leagues (25,890) + UEFA/Domestic Cups (14,591)</td></tr>
         </tbody>
       </table>
@@ -255,7 +255,7 @@
   <!-- TAB 2 -->
   <section id="t48" class="panel">
     <div class="callout callout-green">
-      <strong>Weight Class 1 — Pre-Lineup (T-48h):</strong> Runtime code assertions guarantee <strong>ZERO Starting-11 columns</strong> and <strong>ZERO market-odds features</strong>. Measures pure forecasting skill 2–3 days before kickoff across 2,457 unseen matches.
+      <strong>Pre-lineup model</strong> · No starting lineup features. Refits use prior calendar days and may include results obtained within 48 hours of kickoff. The figures describe a daily historical test.
     </div>
 
     <div class="card">
@@ -332,11 +332,11 @@
     </div>
 
     <div class="card">
-      <h2>Kickoff-Hour Calibration Ceiling (2,457 Unseen Matches, 2025–2027)</h2>
+      <h2>Kickoff-Hour Calibration Ceiling (2,457 Unseen Matches, Aug 2025–Dec 2026)</h2>
       <p class="subtitle">Quantifies the exact marginal value of official Starting-11 lineups on top of the identical Pre-Lineup hybrid architecture.</p>
 
       <div class="bar-row">
-        <div class="bar-head"><span class="bar-name">Reference: Pre-Lineup Hybrid Champion (T-48h, ZERO lineups)</span><span class="bar-note">GoalNLL 2.9336</span></div>
+        <div class="bar-head"><span class="bar-name">Reference: Pre-Lineup Hybrid Champion (daily, ZERO lineups)</span><span class="bar-note">GoalNLL 2.9336</span></div>
         <div class="bar-pair">
           <div class="track-wrap"><div class="track-label"><span>Match Winner (1X2)</span><b>68.7% closed</b></div><div class="track"><div class="fill fill-muted" style="width:68.7%"></div></div></div>
           <div class="track-wrap"><div class="track-label"><span>Total Goals (O/U 2.5)</span><b>67.8% closed</b></div><div class="track"><div class="fill fill-muted" style="width:67.8%"></div></div></div>
@@ -370,10 +370,10 @@
 
     <div class="card">
       <h2>Five-League Breakdown (2,457 Unseen Matches)</h2>
-      <p class="subtitle">Side-by-side comparison of Pre-Lineup (T-48h) vs. Kickoff-Hour (T-1h) across Europe's top five divisions.</p>
+      <p class="subtitle">Side-by-side comparison of Pre-Lineup (daily) vs. Kickoff-Hour (T-1h) across Europe's top five divisions.</p>
       <table>
         <thead>
-          <tr><th>League</th><th>Matches</th><th>Pre-Lineup T-48h (1X2 / O/U 2.5)</th><th>Kickoff-Hour T-1h (1X2 / O/U 2.5)</th></tr>
+          <tr><th>League</th><th>Matches</th><th>Pre-Lineup daily (1X2 / O/U 2.5)</th><th>Kickoff-Hour T-1h (1X2 / O/U 2.5)</th></tr>
         </thead>
         <tbody>
           <tr><td><b>English Premier League</b></td><td class="num-cell">530</td><td class="num-cell good">64.5% / 83.7%</td><td class="num-cell good">76.6% / 92.7%</td></tr>

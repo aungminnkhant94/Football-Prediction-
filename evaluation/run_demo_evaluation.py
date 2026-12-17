@@ -21,7 +21,7 @@ def main() -> int:
     # 1. Verify Two-Weight-Classes anti-leakage contracts
     t48 = get_allowed_features("pre_lineup_t48h")
     t1 = get_allowed_features("kickoff_hour_t1h")
-    print(f"[OK] Anti-leakage contract verified: Pre-Lineup T-48h ({len(t48)} groups) | Kickoff-Hour T-1h ({len(t1)} groups)")
+    print(f"[OK] Anti-leakage contract verified: Pre-Lineup daily ({len(t48)} groups) | Kickoff-Hour T-1h ({len(t1)} groups)")
 
     # 2. Demonstrate hybrid log-space blend + Dixon-Coles probabilities
     lh_glm, la_glm = 1.72, 1.08
@@ -50,7 +50,7 @@ def main() -> int:
         assert abs(gou - row["gap_closed_ou25_pct"]) <= 0.15, f"Mismatch on {row['stage']} OU2.5"
         print(f"{row['label'][:56]:56s} | {row['goal_nll']:8.5f} | {g1:7.1f}% | {gou:8.1f}%")
 
-    print("\nAll mathematical consistency & anti-leakage checks passed.")
+    print("\nAll mathematical consistency & feature-name checks passed. Historical observation times are unverified.")
     return 0
 
 

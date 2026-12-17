@@ -3,24 +3,22 @@
 [![CI](https://github.com/aungminnkhant94/Football-Prediction-/actions/workflows/ci.yml/badge.svg)](https://github.com/aungminnkhant94/Football-Prediction-/actions/workflows/ci.yml)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
 ![PyTorch A100](https://img.shields.io/badge/GPU-NVIDIA%20A100%2080GB-76b900)
-![Protocol](https://img.shields.io/badge/evaluation-Zero--Leakage%20Sealed%20Test-10b981)
+![Protocol](https://img.shields.io/badge/evaluation-Chronological%20Holdout-10b981)
 
 > **Interactive Visual Report (Live):** View live charts at [aungminnkhant94.github.io/Football-Prediction-](https://aungminnkhant94.github.io/Football-Prediction-/) (source: [`docs/index.html`](docs/index.html)).
 
-A leak-free quantitative modeling study combining **Dixon-Coles bivariate Poisson physics** with a **Symmetric Residual PyTorch Neural Network** trained on **12 seasons of European football (`62,775` matches; `490,268` verified starting-lineup records)** and evaluated against sharp closing market implied probabilities (`Pinnacle` & `Betfair Exchange`).
+A chronological forecasting study combining **a Dixon-Coles goal model** with a **Symmetric Residual PyTorch Neural Network** trained on **12 seasons of European football (`62,775` matches; `490,268` verified starting-lineup records)** and evaluated against sharp closing market implied probabilities (`Pinnacle` & `Betfair Exchange`).
 
 ---
 
 ## Executive Summary
 
-Most sports forecasting baselines either rely on unvalidated hand-tuned rules or accidentally leak future information (such as shuffling seasons or evaluating pre-kickoff lineup features against earlier market prices). This research framework solves both:
+The historical test covered **2,457 matches** played from 15 August 2025 through 14 December 2026. The pre-lineup model correctly classified **52.30% of match outcomes** and **57.92% of totals at 2.5 goals**, up from 50.31% and 55.92% for the baseline. That adds 49 correct predictions for each task.
 
-1. **Empirical Heuristic Audit:** Out-of-sample testing across `14,507` training matches and `3,504` validation matches proved that **8 of 10 conventional hand-crafted domain rules degraded calibration**; removing them alone immediately improved unseen accuracy (`29.0%` → `39.8%` on 1X2).
-2. **Two-Weight-Classes Anti-Leakage Discipline:** Enforces a strict runtime contract separating **Pre-Lineup (`T-48h`, zero Starting-11 features)** from **Kickoff-Hour (`T-1h`, with official Starting-11)** so lineup timing never contaminates benchmarks.
-3. **Hybrid Physics + A100 GPU Deep Learning:** Blending a regularized Dixon-Coles GLM (`50%`) with a 7-seed Symmetric Residual Neural Network (`50%`) trained on an **NVIDIA A100-SXM4-80GB** closed:
-   - **Pre-Lineup (`T-48h`, ZERO lineups):** **`68.7%`** of the 1X2 gap and **`67.8%`** of the Over/Under 2.5 gap to sharp closing market probabilities across **`2,457` sealed unseen matches (`2025–2027`)**, adding **`+49` correct 1X2 calls** and **`+49` correct O/U 2.5 calls** over the baseline.
-   - **Kickoff-Hour (`T-1h`, WITH Starting-11):** **`72.4%`** (1X2) and **`75.2%`** (O/U 2.5) of the gap closed — surpassing sharp closing market calibration on **Italian Serie A Over/Under 2.5 (`100.7%`)** and closing **`92.7%`** on **English Premier League O/U 2.5**.
-4. **Measured Player-Absence Effects (`490,268` Starters):** Quantified real lineup shocks directly from historical lineups (`Backup GK +4.36%`, `Missing Regular Defender +1.94% each`, `Star Attacking Firepower +11.36% / -7.56%`, `Experienced Opponent XI -6.77%`).
+1. Removing the old hand-tuned adjustments increased the share of the **1X2 log-loss gap closed** from 29.0% to 39.8%. This measures progress toward the closing market's log loss. Classification accuracy is reported separately above.
+2. The historical pre-lineup run excluded starting lineups. Its daily refits could use results from the previous day. A forecast made 48 hours before kickoff may have less information available. A separate experiment included starting lineups.
+3. The 50/50 blend of a regularized Dixon-Coles model and a residual neural network closed **68.7%** of the 1X2 log-loss gap and **67.8%** for totals. The lineup experiment closed 72.4% and 75.2% respectively.
+4. **Estimated associations with lineup changes (`490,268` Starters):** Quantified real lineup shocks directly from historical lineups (`Backup GK +4.36%`, `Missing Regular Defender +1.94% each`, `Star Attacking Firepower +11.36% / -7.56%`, `Experienced Opponent XI -6.77%`).
 
 ---
 
@@ -28,25 +26,25 @@ Most sports forecasting baselines either rely on unvalidated hand-tuned rules or
 
 ```mermaid
 flowchart LR
-    D["12-Year Historical Corpus<br/>62,775 Matches · 490,268 Starters<br/>Daily ClubElo + ESPN Boxscores"] --> G["Zero-Leakage Contract<br/>T-48h Pre-Lineup vs T-1h Kickoff-Hour"]
+    D["12-Year Historical Corpus<br/>62,775 Matches · 490,268 Starters<br/>Daily ClubElo + ESPN Boxscores"] --> G["Feature contract<br/>daily Pre-Lineup vs T-1h Kickoff-Hour"]
     G --> B["Base Dixon-Coles Intensity<br/>(Walk-Forward Expected Goals)"]
     B --> M1["Compact Regularized GLM<br/>(Exact Dixon-Coles Analytical Grad)"]
     B --> M2["Symmetric Residual PyTorch Net<br/>(7 Seeds x 2 Archs · NVIDIA A100)"]
     M1 --> E["50/50 Log-Space Ensemble"]
     M2 --> E
     E --> S["Dixon-Coles Score Matrix<br/>1X2 · O/U 2.5 · BTTS Probabilities"]
-    S --> V["One-Shot Sealed Test Vault<br/>2,457 Unseen Matches (2025-27)"]
+    S --> V["Chronological test set<br/>2,457 Unseen Matches (2025-27)"]
 ```
 
 ---
 
-## Sealed Blind Test Results (`2,457` Unseen Matches, `2025–2027`)
+## Historical test results (`2,457` Unseen Matches, `Aug 2025–Dec 2026`)
 
-*Hyperparameters, early-stopping epochs, and regularization penalties were locked strictly inside `2015–2023` (`Inner_Val: 2021–2023`), externally checked on `2023–2025` (`3,504` matches), and evaluated **once** on the sealed `2025–2027` test vault with zero test tuning.*
+The training period ends in 2023, followed by validation through the 2024–25 season. The figures below come from the saved chronological test. The demo checks the arithmetic using summary files.
 
-> **Reading `% Gap Closed`:** Measures how much of the calibration gap from the **Baseline (`0%`)** to **Sharp Closing Market Probabilities (`100%`)** each stage closed — **higher is better**.
+> **Reading `% Gap Closed`:** Measures how much of the log-loss gap from the **Baseline (`0%`)** to **Sharp Closing Market Probabilities (`100%`)** each stage closed — **higher is better**.
 
-### Weight Class 1: Pre-Lineup (`T-48h` — Runtime-Asserted ZERO Lineup Features)
+### Weight Class 1: Pre-Lineup (`daily` — Runtime-Asserted ZERO Lineup Features)
 
 | Stage / Model | Goal NLL (↓) | 1X2 Log-Loss (↓) | 1X2 Gap Closed (↑) | O/U 2.5 Log-Loss (↓) | O/U 2.5 Gap Closed (↑) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -68,9 +66,9 @@ flowchart LR
 | **11. Kickoff-Hour Hybrid Champion (50/50)** | **2.93256** | **0.98566** | **72.4%** | **0.67283** | **75.2%** |
 | *Sharp Closing Market Ceiling (Pinnacle / Betfair)* | *—* | *0.97486* | *100.0%* | *0.66602* | *100.0%* |
 
-### Five-League Sealed Test Breakdown (`2,457` Unseen Matches)
+### Five-League test results (`2,457` Unseen Matches)
 
-| League (`Matches`) | Pre-Lineup `T-48h` (1X2 / O/U 2.5) | Kickoff-Hour `T-1h` (1X2 / O/U 2.5) |
+| League (`Matches`) | Pre-Lineup `daily` (1X2 / O/U 2.5) | Kickoff-Hour `T-1h` (1X2 / O/U 2.5) |
 | :--- | :---: | :---: |
 | **English Premier League** (`530`) | 64.5% / 83.7% | 76.6% / **92.7%** |
 | **Italian Serie A** (`530`) | 73.4% / 78.5% | 67.3% / **100.7%** *(beat closing market)* |
@@ -103,14 +101,14 @@ flowchart LR
 │   └── METHODOLOGY.md                 # Full study protocol, splits, and design rationale
 ├── src/
 │   ├── dixon_coles.py                 # Dixon-Coles score matrix, probabilities & Goal NLL
-│   ├── features_contract.py           # Strict T-48h vs T-1h anti-leakage contract
+│   ├── features_contract.py           # Pre-lineup and kickoff input checks
 │   ├── metrics.py                     # Proper scoring rules, geometric blend & gap-closed %
 │   └── residual_goal_net.py           # Symmetric Residual PyTorch MLP/GatedNet architecture
 ├── evaluation/
 │   └── run_demo_evaluation.py         # Reproducible CLI verification of math & JSON results
 ├── results/
 │   ├── validation_2023_25.json        # External validation metrics (3,504 matches)
-│   └── sealed_test_2025_27.json       # One-shot sealed blind test metrics (2,457 matches)
+│   └── sealed_test_2025_27.json       # Historical test metrics (2,457 matches)
 ├── tests/
 │   └── test_leakage_guards.py         # Automated pytest suite for math & anti-leakage guards
 └── .github/workflows/ci.yml           # Automated GitHub Actions CI verification

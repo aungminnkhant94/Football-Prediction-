@@ -27,15 +27,17 @@ Random k-fold cross-validation leaks future team form, transfers, and league sco
    - `Inner_Train` (`2015–21`, `10,855` matches) fits candidate models.
    - `Inner_Val` (`2021–23`, `3,652` matches) selects L2 regularization penalties, neural-network early-stopping epochs, and ensemble weights.
 3. **External Validation (`2023–25`, `3,504` matches):** Checks generalization on two full unseen modern seasons before unlocking the test vault.
-4. **One-Shot Sealed Test Vault (`2025–27`, `2,457` matches):** Retrained on `2015–25` (`18,011` matches) using **100% frozen hyperparameters** from `Inner_Val`, then scored **once** with zero test tuning.
+4. **Chronological test set (`2025–27`, `2,457` matches):** Retrained on `2015–25` (`18,011` matches) using **100% frozen hyperparameters** from `Inner_Val`, then evaluated on fixtures through 14 December 2026.
 
 ---
 
 ## 3. Two-Weight-Classes Evaluation Rule
 
-A common failure mode in applied sports ML is comparing a model that ingests official Starting-11 lineups (released ~60 minutes before kickoff) against earlier benchmarks or non-lineup models. To eliminate timing leakage, `src/features_contract.py` enforces two disjoint weight classes via runtime assertions:
+The feature contract checks column names for lineup and market information. The original daily evaluation fits the model using earlier calendar days. For example, a Saturday prediction could include Friday's result. A fixed 48-hour cutoff requires individual observation timestamps. The original forecast archive lacks those timestamps. Its results describe historical performance with daily updates.
 
-- **Weight Class 1 — Pre-Lineup (`T-48h`):** Only prior scores, prior-day ClubElo ratings, rolling completed-match control stats (possession, pass accuracy, blocked shots, shot-based expected goals), and public fixture calendars. Any Starting-11 (`xi_*`) or market-odds (`odds_*`, `mkt_*`) feature triggers an immediate `ValueError`.
+The identifier `pre_lineup_t48h` is retained for compatibility with existing code and results. Treat it as the name of the pre-lineup feature set. The two input sets are as follows.
+
+- **Weight Class 1 — Pre-Lineup (`daily`):** Only prior scores, prior-day ClubElo ratings, rolling completed-match control stats (possession, pass accuracy, blocked shots, shot-based expected goals), and public fixture calendars. Any Starting-11 (`xi_*`) or market-odds (`odds_*`, `mkt_*`) feature triggers an immediate `ValueError`.
 - **Weight Class 2 — Kickoff-Hour (`T-1h`):** Adds official Starting-11 features (attacking firepower, missing star share, missing regular defenders, backup goalkeeper indicator, lineup continuity, and experience) and is benchmarked **exclusively** against sharp closing market probabilities (which also incorporate official lineups).
 
 ---
@@ -50,12 +52,12 @@ Learns log-space multiplicative corrections via L-BFGS-B using exact analytical 
 
 ### Component B — Symmetric Residual PyTorch Neural Network (`NVIDIA A100-SXM4-80GB`)
 Implemented in `src/residual_goal_net.py`:
-- **Team Symmetry:** A single shared network predicts the home correction from vector `z_home` and the away correction from the mirrored vector `z_away`, halving variance and preventing spurious home/away asymmetries.
+- **Team Symmetry:** A single shared network predicts the home correction from vector `z_home` and the away correction from the mirrored vector `z_away`, sharing parameters across both team perspectives.
 - **Zero-Initialized Residual Head:** Every random seed starts identically at the Dixon-Coles baseline (`delta = 0`), learning only non-linear interaction residuals (e.g., midweek European schedule × team style / rotation).
 - **Multi-Seed Dual-Architecture Ensemble:** Averages `7` random seeds across two complementary topologies (`GatedNet (64, 32)` with linear skip + `Compact MLP (32,)`), trained directly on differentiable Dixon-Coles Goal NLL.
 
 ### Log-Space Ensemble (`50% GLM + 50% Residual NN`)
-Combining the disciplined GLM with the interaction-aware neural network in log-goal space outperformed every individual component on both External Validation (`2.90723` T-1h; `2.91285` T-48h) and the Sealed Test Vault (`2.93256` T-1h; `2.93356` T-48h).
+Combining the disciplined GLM with the interaction-aware neural network in log-goal space outperformed every individual component on both External Validation (`2.90723` T-1h; `2.91285` daily) and the historical test set (`2.93256` T-1h; `2.93356` daily).
 
 ---
 
