@@ -5,7 +5,7 @@
 ![PyTorch A100](https://img.shields.io/badge/GPU-NVIDIA%20A100%2080GB-76b900)
 ![Protocol](https://img.shields.io/badge/evaluation-Zero--Leakage%20Sealed%20Test-10b981)
 
-> **Interactive Visual Report (GitHub Pages):** Once Pages is enabled (`/docs`), view live charts at `https://aungminnkhant94.github.io/Football-Prediction-/` (or open [`docs/index.html`](docs/index.html)).
+> **Interactive Visual Report (Live):** View live charts at [aungminnkhant94.github.io/Football-Prediction-](https://aungminnkhant94.github.io/Football-Prediction-/) (source: [`docs/index.html`](docs/index.html)).
 
 A leak-free quantitative modeling study combining **Dixon-Coles bivariate Poisson physics** with a **Symmetric Residual PyTorch Neural Network** trained on **12 seasons of European football (`62,775` matches; `490,268` verified starting-lineup records)** and evaluated against sharp closing market implied probabilities (`Pinnacle` & `Betfair Exchange`).
 
